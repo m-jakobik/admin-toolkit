@@ -229,7 +229,34 @@ for user_dir in /home/*; do
     fi
 done
 sleep 2
+
+# ==============================================================================
+# coredump
+# ==============================================================================
+echo -e "${YELLOW_BOLD}[5/5] Czyszczenie coredump...${NC}"
+
+COREDUMP_DIR="/var/lib/systemd/coredump"
+
+if [ -d "$COREDUMP_DIR" ]; then
+    dump_count=$(find "$COREDUMP_DIR" -maxdepth 1 -type f | wc -l)
+
+    if [ "$dump_count" -gt 0 ]; then
+        echo "Core dumps: $dump_count"
+        du -sh "$COREDUMP_DIR"
+        rm -f "$COREDUMP_DIR"/*
+        echo -e "${GREEN_BOLD}Cleared.${NC}"
+    else
+        echo "No coredumplings. Nuthin' ToDo ;]'"
+    fi
+else
+    echo "$COREDUMP_DIR does not exists. Skip now."
+fi
+
+sleep 2
+
+# ===============================================================================
 # Vencord (Flatpak)
+# ===============================================================================
 echo -e "${YELLOW_BOLD}[4/4] Czyszczenie śmieci Vencord (Flatpak)...${NC}"
 for user_dir in /home/*; do
     V_BASE="$user_dir/.var/app/dev.vencord.Vesktop"
